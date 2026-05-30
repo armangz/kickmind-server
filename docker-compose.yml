@@ -1,0 +1,20 @@
+# docker-compose.yml — for Coolify deployment
+# This file is optional. Coolify can build from Dockerfile directly.
+# Use this if you prefer compose-based deployment.
+
+services:
+  kickmind-server:
+    build: .
+    container_name: kickmind-server
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - PUBLIC_BASE=https://kickmind.hdevlatam.tech
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/healthz"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
